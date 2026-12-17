@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Contoh perogram Javascript 2 </title>
+    <SCRIPT LANGUAGE = "JavaScript">
+        function test (){
+            val1 = window.prompt("Input nilai (1-5) : ")
+            switch (val1){
+                case "1":
+                    document.write("Bilangan 1");
+                    break
+                case "2":
+                    document.write("Bilangan 2");
+                    break
+                case "3":
+                    document.write("Bilangan 3");
+                    break
+                case "4":
+                    document.write("Bilangan 4");
+                    break
+                case "5":
+                    document.write("Bilangan 5");
+                default:
+                    document.write("Bilangan Lainya");
+            }
+        }
+    </script>
+</head>
+<body>
+    <input type = "button" name = "button1" value="switch"
+    onclick="test()">
+</body>
+</html>
