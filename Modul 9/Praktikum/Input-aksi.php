@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
 
-if ($_SERVER['REQUEST_METHOD']=== 'post'){
+if ($_SERVER['REQUEST_METHOD']=== 'POST'){
     $npm = $_POST['npm'];
     $nama = $_POST['nama'];
     $alamat = $_POST['alamat'];
@@ -10,6 +10,6 @@ if ($_SERVER['REQUEST_METHOD']=== 'post'){
     mysqli_query($koneksi, "insert into mahasiswa
     values ('$npm', '$nama', '$alamat', '$kelas')");
 
-    header("location: index.php ? pesan = input");
+    header("location: index.php? pesan = input");
 }
 ?>
