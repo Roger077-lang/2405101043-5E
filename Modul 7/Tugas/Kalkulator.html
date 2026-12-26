@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 2</title>
+</head>
+<body>
+    <h2>Kalkulator Sederhana</h2>
+    
+    <table>
+        <tr>
+            <td>Bil 1</td>
+            <td>: <input type="number" id="bil1"></td>
+        </tr>
+        <tr>
+            <td>Bil 2</td>
+            <td>: <input type="number" id="bil2"></td>
+        </tr>
+        <tr>
+            <td>Hasil</td>
+            <td>: <input type="text" id="hasil" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding-top: 10px;">
+                <button onclick="hitung('+')">+</button>
+                <button onclick="hitung('-')">-</button>
+                <button onclick="hitung('x')">x</button>
+                <button onclick="hitung('/')">/</button>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        function hitung(operator) {
+            let bil1 = parseFloat(document.getElementById("bil1").value);
+            let bil2 = parseFloat(document.getElementById("bil2").value);
+            let hasil = 0;
+
+            if (isNaN(bil1) || isNaN(bil2)) {
+                alert("Harap isi Bil 1 dan Bil 2 dengan angka!");
+                return;
+            }
+
+            if (operator === '+') {
+                hasil = bil1 + bil2;
+            } else if (operator === '-') {
+                hasil = bil1 - bil2;
+            } else if (operator === 'x') {
+                hasil = bil1 * bil2;
+            } else if (operator === '/') {
+                if (bil2 === 0) {
+                    alert("Tidak dapat membagi dengan angka nol!");
+                    return;
+                }
+                hasil = bil1 / bil2;
+            }
+
+            document.getElementById("hasil").value = hasil;
+        }
+    </script>
+</body>
+</html>

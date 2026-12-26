@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 1</title>
+</head>
+<body>
+    <h2>Program Konversi Nilai</h2>
+    
+    <label for="nilaiAngka">Masukkan Nilai Angka (0 - 100): </label>
+    <input type="number" id="nilaiAngka" min="0" max="100">
+    <button onclick="konversiNilai()">Konversi</button>
+    
+    <p>Nilai Huruf: <strong id="hasilHuruf">-</strong></p>
+
+    <script>
+        function konversiNilai() {
+            let nilai = parseFloat(document.getElementById("nilaiAngka").value);
+            let huruf = "";
+
+            if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+                huruf = "Input tidak valid! Masukkan angka 0 - 100.";
+            } else if (nilai >= 0 && nilai <= 40) {
+                huruf = "E";
+            } else if (nilai >= 41 && nilai <= 55) {
+                huruf = "D";
+            } else if (nilai >= 56 && nilai <= 60) {
+                huruf = "C";
+            } else if (nilai >= 61 && nilai <= 65) {
+                huruf = "BC";
+            } else if (nilai >= 66 && nilai <= 70) {
+                huruf = "B";
+            } else if (nilai >= 71 && nilai <= 80) {
+                huruf = "AB";
+            } else if (nilai >= 81 && nilai <= 100) {
+                huruf = "A";
+            }
+
+            document.getElementById("hasilHuruf").innerText = huruf;
+        }
+    </script>
+</body>
+</html>
